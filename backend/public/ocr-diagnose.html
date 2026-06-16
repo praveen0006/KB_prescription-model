@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR Diagnostic Tool - Tesseract Raw Output</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      color: #667eea;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 1.1em;
+    }
+
+    .upload-section {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .drop-zone {
+      border: 2px dashed #667eea;
+      border-radius: 8px;
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #f8f9ff;
+    }
+
+    .drop-zone:hover {
+      background: #f0f4ff;
+      border-color: #764ba2;
+    }
+
+    .drop-zone.active {
+      background: #e8eeff;
+      border-color: #764ba2;
+    }
+
+    .drop-zone p {
+      color: #667eea;
+      font-size: 1.2em;
+      margin: 10px 0;
+    }
+
+    .drop-zone small {
+      color: #999;
+    }
+
+    input[type='file'] {
+      display: none;
+    }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 20px;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .results {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-top: 30px;
+      display: none;
+    }
+
+    .results.show {
+      display: block;
+    }
+
+    .results h2 {
+      color: #667eea;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    .metadata {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metadata-item {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .metadata-label {
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .metadata-value {
+      color: #333;
+    }
+
+    .raw-text {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      line-height: 1.6;
+      max-height: 500px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      margin-bottom: 20px;
+    }
+
+    .status {
+      padding: 15px;
+      border-radius: 5px;
+      margin: 20px 0;
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.loading {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+
+    .status.success {
+      background: #e8f5e9;
+      color: #388e3c;
+    }
+
+    .status.error {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      background: #f8f9ff;
+      padding: 15px;
+      border-radius: 5px;
+      text-align: center;
+      border-left: 4px solid #667eea;
+    }
+
+    .stat-label {
+      color: #999;
+      font-size: 0.9em;
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .loading-spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .warning {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      color: #856404;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.8em;
+      }
+
+      .metadata {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 OCR Diagnostic Tool</h1>
+      <p class="subtitle">See exactly what Tesseract extracts from your prescription image</p>
+    </header>
+
+    <div class="upload-section">
+      <div class="drop-zone" id="dropZone">
+        <div>📸</div>
+        <p><strong>Drag prescription image here or click to select</strong></p>
+        <small>JPG, PNG • Max 20MB</small>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" />
+      <button id="testBtn" disabled>🔍 Diagnose OCR Extraction</button>
+      <div id="status" class="status"></div>
+    </div>
+
+    <div id="results" class="results">
+      <h2>📊 Tesseract Raw Output</h2>
+      
+      <div class="warning" id="warning" style="display: none;">
+        ⚠️ <strong>Alert:</strong> <span id="warningText"></span>
+      </div>
+
+      <div class="metadata" id="metadata"></div>
+
+      <div class="stats" id="stats"></div>
+
+      <div>
+        <h3 style="margin-top: 20px; margin-bottom: 10px; color: #667eea;">Raw Extracted Text:</h3>
+        <div class="raw-text" id="rawText"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedFile = null;
+
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const testBtn = document.getElementById('testBtn');
+    const statusDiv = document.getElementById('status');
+    const resultsDiv = document.getElementById('results');
+
+    // File input handling
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('active');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('active');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('active');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        handleFileSelect(files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleFileSelect(e.target.files[0]);
+      }
+    });
+
+    function handleFileSelect(file) {
+      if (!file.type.startsWith('image/')) {
+        showStatus('Please select an image file', 'error');
+        return;
+      }
+
+      selectedFile = file;
+      dropZone.innerHTML = `
+        <div>✅ ${file.name}</div>
+        <p><strong>${(file.size / 1024 / 1024).toFixed(2)} MB</strong></p>
+      `;
+      testBtn.disabled = false;
+    }
+
+    testBtn.addEventListener('click', async () => {
+      if (!selectedFile) {
+        showStatus('Please select a file', 'error');
+        return;
+      }
+
+      await runDiagnostic();
+    });
+
+    async function runDiagnostic() {
+      testBtn.disabled = true;
+      showStatus(
+        '<span class="loading-spinner"></span>Analyzing image with Tesseract... This may take 10-30 seconds.',
+        'loading'
+      );
+      resultsDiv.classList.remove('show');
+
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 120000); // 2 minutes
+
+        const response = await fetch('/v1/ocr-tests/ocr-diagnose', {
+          method: 'POST',
+          body: formData,
+          headers: {
+            Authorization: 'Bearer test-token',
+          },
+          signal: controller.signal,
+        });
+
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        displayResults(data);
+        showStatus('✅ Diagnostic complete! See results below.', 'success');
+      } catch (error) {
+        showStatus(`❌ Error: ${error.message}`, 'error');
+        testBtn.disabled = false;
+      }
+    }
+
+    function displayResults(data) {
+      // Metadata
+      const metadata = document.getElementById('metadata');
+      metadata.innerHTML = `
+        <div class="metadata-item">
+          <span class="metadata-label">Filename:</span>
+          <span class="metadata-value">${data.filename}</span>
+        </div>
+        <div class="metadata-item">
+          <span class="metadata-label">Image Size:</span>
+          <span class="metadata-value">${data.image_dimensions}</span>
+        </div>
+        <div class="metadata-item">
+          <span class="metadata-label">Format:</span>
+          <span class="metadata-value">${data.image_format.toUpperCase()}</span>
+        </div>
+        <div class="metadata-item">
+          <span class="metadata-label">Text Length:</span>
+          <span class="metadata-value">${data.raw_text_length} characters</span>
+        </div>
+        <div class="metadata-item">
+          <span class="metadata-label">Confidence Score:</span>
+          <span class="metadata-value">${data.confidence ? data.confidence.toFixed(2) : 'N/A'}</span>
+        </div>
+      `;
+
+      // Stats
+      const stats = document.getElementById('stats');
+      const charCount = data.raw_text_length;
+      const lines = data.raw_text.split('\n').length;
+
+      stats.innerHTML = `
+        <div class="stat">
+          <div class="stat-label">Characters</div>
+          <div class="stat-value">${charCount}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Lines</div>
+          <div class="stat-value">${lines}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Avg Line Length</div>
+          <div class="stat-value">${charCount > 0 ? Math.round(charCount / lines) : 0}</div>
+        </div>
+      `;
+
+      // Raw text
+      document.getElementById('rawText').textContent = data.raw_text || '(No text extracted)';
+
+      // Warning if no text extracted
+      const warning = document.getElementById('warning');
+      const warningText = document.getElementById('warningText');
+      if (charCount === 0) {
+        warningText.textContent = 'Tesseract extracted ZERO characters! The image quality may be too poor, or the text is not readable. Try: 1) Upload a clearer image, 2) Check image format, 3) Ensure text is visible.';
+        warning.style.display = 'block';
+      } else if (charCount < 50) {
+        warningText.textContent = `Very little text extracted (${charCount} chars). Image quality might be poor or text is very small.`;
+        warning.style.display = 'block';
+      } else {
+        warning.style.display = 'none';
+      }
+
+      resultsDiv.classList.add('show');
+      testBtn.disabled = false;
+    }
+
+    function showStatus(message, type) {
+      statusDiv.innerHTML = message;
+      statusDiv.className = `status show ${type}`;
+    }
+  </script>
+</body>
+</html>

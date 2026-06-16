@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaddleOCR vs Tesseract Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .upload-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .upload-zone {
+            border: 3px dashed #667eea;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9ff;
+        }
+
+        .upload-zone:hover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+        }
+
+        .upload-zone.active {
+            border-color: #764ba2;
+            background: #ede9ff;
+        }
+
+        .upload-zone h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .upload-zone p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 6px;
+            color: #2e7d32;
+            display: none;
+        }
+
+        .file-name.active {
+            display: block;
+        }
+
+        .upload-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .upload-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .upload-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .results-section {
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card.tesseract {
+            border-left: 5px solid #2196F3;
+        }
+
+        .result-card.paddle {
+            border-left: 5px solid #FF9800;
+        }
+
+        .result-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-card.tesseract .result-title {
+            color: #2196F3;
+        }
+
+        .result-card.paddle .result-title {
+            color: #FF9800;
+        }
+
+        .icon {
+            font-size: 1.5em;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .metric-value {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .extracted-text {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+
+        .status-success {
+            color: #2e7d32;
+        }
+
+        .status-error {
+            color: #c62828;
+        }
+
+        .summary-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .summary-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .summary-comparison {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .comparison-item {
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 6px;
+        }
+
+        .comparison-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .comparison-value {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .error-alert {
+            background: #ffebee;
+            border: 1px solid #ef5350;
+            border-radius: 6px;
+            padding: 15px;
+            color: #c62828;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-alert.active {
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        .timing-chart {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .timing-item {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .timing-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .timing-value {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌊 PaddleOCR vs Tesseract</h1>
+            <p>Compare text extraction quality and performance</p>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-zone" id="uploadZone">
+                <h3>📤 Upload Prescription Image</h3>
+                <p>Drag and drop your image here or click to browse</p>
+                <input type="file" class="file-input" id="fileInput" accept="image/*">
+                <button class="upload-button" id="uploadBtn">Select File</button>
+                <div class="file-name" id="fileName"></div>
+            </div>
+        </div>
+
+        <div class="error-alert" id="errorAlert"></div>
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <div class="loading-text">Processing image with both OCR engines...</div>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <div class="summary-section">
+                <div class="summary-title">📊 Comparison Summary</div>
+                <div class="summary-comparison">
+                    <div class="comparison-item">
+                        <div class="comparison-label">Tesseract Text Length</div>
+                        <div class="comparison-value" id="tesseractLength">-</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-label">PaddleOCR Text Length</div>
+                        <div class="comparison-value" id="paddleLength">-</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-label">Faster</div>
+                        <div class="comparison-value" id="fasterEngine">-</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-label">Better Extraction</div>
+                        <div class="comparison-value" id="betterExtraction">-</div>
+                    </div>
+                </div>
+
+                <div class="timing-chart">
+                    <div class="timing-item">
+                        <div class="timing-label">Tesseract Time</div>
+                        <div class="timing-value" id="tesseractTime">-</div>
+                    </div>
+                    <div class="timing-item">
+                        <div class="timing-label">PaddleOCR Time</div>
+                        <div class="timing-value" id="paddleTime">-</div>
+                    </div>
+                    <div class="timing-item">
+                        <div class="timing-label">Total Time</div>
+                        <div class="timing-value" id="totalTime">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="result-card tesseract">
+                    <div class="result-title">
+                        <span class="icon">📘</span>
+                        Tesseract Results
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Status</span>
+                        <span class="metric-value" id="tesseractStatus">-</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Characters</span>
+                        <span class="metric-value" id="tesseractChars">-</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Time</span>
+                        <span class="metric-value" id="tesseractMs">-</span>
+                    </div>
+                    <div class="extracted-text" id="tesseractText"></div>
+                </div>
+
+                <div class="result-card paddle">
+                    <div class="result-title">
+                        <span class="icon">🌊</span>
+                        PaddleOCR Results
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Status</span>
+                        <span class="metric-value" id="paddleStatus">-</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Characters</span>
+                        <span class="metric-value" id="paddleChars">-</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Time</span>
+                        <span class="metric-value" id="paddleMs">-</span>
+                    </div>
+                    <div class="extracted-text" id="paddleText"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const fileName = document.getElementById('fileName');
+        const loading = document.getElementById('loading');
+        const resultsSection = document.getElementById('resultsSection');
+        const errorAlert = document.getElementById('errorAlert');
+
+        let selectedFile = null;
+
+        // File selection - Open file picker
+        uploadBtn.addEventListener('click', () => {
+            if (!selectedFile) {
+                // No file selected yet - open file picker
+                fileInput.click();
+            } else {
+                // File already selected - upload it
+                handleUpload();
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            selectedFile = e.target.files[0];
+            if (selectedFile && selectedFile.type.startsWith('image/')) {
+                updateFileName();
+            } else {
+                alert('Please select an image file');
+                selectedFile = null;
+            }
+        });
+
+        // Drag and drop
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('active');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('active');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('active');
+            selectedFile = e.dataTransfer.files[0];
+            if (selectedFile && selectedFile.type.startsWith('image/')) {
+                updateFileName();
+            } else {
+                alert('Please select an image file');
+                selectedFile = null;
+            }
+        });
+
+        function updateFileName() {
+            if (selectedFile) {
+                fileName.textContent = `✅ Selected: ${selectedFile.name}`;
+                fileName.classList.add('active');
+                uploadBtn.textContent = 'Upload & Compare';
+            }
+        }
+
+        async function handleUpload() {
+            if (!selectedFile) {
+                alert('Please select an image file');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+
+            loading.classList.add('active');
+            resultsSection.classList.remove('active');
+            errorAlert.classList.remove('active');
+
+            try {
+                const response = await fetch('/v1/ocr-tests/paddle-compare', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || `HTTP ${response.status}`);
+                }
+
+                const result = await response.json();
+                displayResults(result);
+            } catch (error) {
+                showError(`Error: ${error.message}`);
+            } finally {
+                loading.classList.remove('active');
+            }
+        }
+
+        function displayResults(result) {
+            // Update metrics
+            document.getElementById('tesseractLength').textContent = result.comparison.tesseract.text_length;
+            document.getElementById('paddleLength').textContent = result.comparison.paddle.text_length;
+            document.getElementById('tesseractTime').textContent = `${result.timing.tesseract_ms}ms`;
+            document.getElementById('paddleTime').textContent = `${result.timing.paddle_ms}ms`;
+            document.getElementById('totalTime').textContent = `${result.timing.total_ms}ms`;
+
+            // Tesseract details
+            document.getElementById('tesseractStatus').textContent = result.comparison.tesseract.success ? '✅ Success' : '❌ Failed';
+            document.getElementById('tesseractStatus').className = 'metric-value ' + (result.comparison.tesseract.success ? 'status-success' : 'status-error');
+            document.getElementById('tesseractChars').textContent = result.comparison.tesseract.text_length;
+            document.getElementById('tesseractMs').textContent = `${result.timing.tesseract_ms}ms`;
+            document.getElementById('tesseractText').textContent = result.comparison.tesseract.full_text;
+
+            // PaddleOCR details
+            document.getElementById('paddleStatus').textContent = result.comparison.paddle.success ? '✅ Success' : '❌ Failed';
+            document.getElementById('paddleStatus').className = 'metric-value ' + (result.comparison.paddle.success ? 'status-success' : 'status-error');
+            document.getElementById('paddleChars').textContent = result.comparison.paddle.text_length;
+            document.getElementById('paddleMs').textContent = `${result.timing.paddle_ms}ms`;
+            document.getElementById('paddleText').textContent = result.comparison.paddle.full_text;
+
+            // Comparison analysis
+            const tesseractLen = result.comparison.tesseract.text_length;
+            const paddleLen = result.comparison.paddle.text_length;
+            const tesseractTimeVal = result.timing.tesseract_ms;
+            const paddleTimeVal = result.timing.paddle_ms;
+
+            if (paddleLen > tesseractLen) {
+                const improvement = ((paddleLen - tesseractLen) / tesseractLen * 100).toFixed(1);
+                document.getElementById('betterExtraction').textContent = `PaddleOCR (+${improvement}%)`;
+            } else if (paddleLen < tesseractLen) {
+                const degradation = ((tesseractLen - paddleLen) / tesseractLen * 100).toFixed(1);
+                document.getElementById('betterExtraction').textContent = `Tesseract (+${degradation}%)`;
+            } else {
+                document.getElementById('betterExtraction').textContent = 'Tied';
+            }
+
+            if (paddleTimeVal < tesseractTimeVal) {
+                const speedup = (tesseractTimeVal / paddleTimeVal).toFixed(1);
+                document.getElementById('fasterEngine').textContent = `PaddleOCR (${speedup}x)`;
+            } else if (paddleTimeVal > tesseractTimeVal) {
+                const slowdown = (paddleTimeVal / tesseractTimeVal).toFixed(1);
+                document.getElementById('fasterEngine').textContent = `Tesseract (${slowdown}x)`;
+            } else {
+                document.getElementById('fasterEngine').textContent = 'Tied';
+            }
+
+            resultsSection.classList.add('active');
+        }
+
+        function showError(message) {
+            errorAlert.textContent = message;
+            errorAlert.classList.add('active');
+        }
+    </script>
+</body>
+</html>

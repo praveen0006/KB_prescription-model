@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLU+ Prescription Digitizer Test Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: rgba(30, 41, 59, 0.7);
+      --bg-card-hover: rgba(30, 41, 59, 0.9);
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.3);
+      --success: #10b981;
+      --success-glow: rgba(16, 185, 129, 0.2);
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(59, 130, 246, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      background: linear-gradient(135deg, var(--primary), var(--success));
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    .logo-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-badge {
+      font-size: 0.875rem;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      padding: 0.35rem 0.75rem;
+      border-radius: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .auth-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      background-color: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 1024px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Sidebar: Controls */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .select-input, .text-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .select-input:focus, .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.2);
+    }
+
+    /* Drag & Drop Zone */
+    .upload-zone {
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 0.75rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: rgba(15, 23, 42, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.05);
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    .upload-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      transition: transform 0.2s ease;
+    }
+
+    .upload-zone:hover .upload-icon {
+      transform: translateY(-4px);
+    }
+
+    .upload-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+
+    .upload-subtext {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    #file-input {
+      display: none;
+    }
+
+    /* Dashboard Content Grid */
+    .dashboard-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: inherit;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .clear-btn:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: var(--danger);
+    }
+
+    /* Prescription Job Cards */
+    .job-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(12px);
+    }
+
+    .job-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--bg-card-hover);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .job-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .job-preview {
+      background: rgba(15, 23, 42, 0.6);
+      border-right: 1px solid var(--border);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .job-preview {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .prescription-thumb {
+      max-width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .file-name {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      word-break: break-all;
+      width: 100%;
+    }
+
+    .job-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .job-meta-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .job-id-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.375rem;
+      border: 1px solid var(--border);
+    }
+
+    .job-status-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+      .comparison-grid { display: flex; gap: 1rem; margin-bottom: 0.75rem; }
+      .comparison-col { flex: 1; background: rgba(255, 255, 255, 0.02); padding: 0.5rem; border-radius: 6px; }
+
+    .status-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .status-badge.queued {
+      background: rgba(245, 158, 11, 0.1);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .status-badge.processing {
+      background: rgba(59, 130, 246, 0.1);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      animation: pulse-border 1.5s infinite alternate;
+    }
+
+    .status-badge.completed {
+      background: rgba(16, 185, 129, 0.1);
+      color: #a7f3d0;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .status-badge.failed {
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    @keyframes pulse-border {
+      0% { border-color: rgba(59, 130, 246, 0.2); box-shadow: 0 0 5px rgba(59, 130, 246, 0.1); }
+      100% { border-color: rgba(59, 130, 246, 0.6); box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); }
+    }
+
+    /* Loader */
+    .loader-ring {
+      display: inline-block;
+      width: 0.75rem;
+      height: 0.75rem;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Extraction Layout Grid */
+    .extraction-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      background: rgba(15, 23, 42, 0.4);
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .detail-val {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+
+    .detail-val.empty {
+      color: rgba(255, 255, 255, 0.2);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Medications Block */
+    .meds-section {
+      margin-top: 0.5rem;
+    }
+
+    .meds-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .meds-table-wrapper {
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+
+    .meds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    .meds-table th {
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text-muted);
+      padding: 0.6rem 0.8rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meds-table td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+    }
+
+    .meds-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .match-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.25rem;
+    }
+
+    .match-badge.matched {
+      background: rgba(16, 185, 129, 0.1);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .match-badge.unmatched {
+      background: rgba(148, 163, 184, 0.1);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    /* Diagnostics Footer info */
+    .diagnostics-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .diagnostics-left {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .provider-tag {
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #93c5fd;
+    }
+
+    /* Error block */
+    .error-container {
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.15);
+      border-radius: 0.5rem;
+      padding: 0.8rem 1rem;
+      color: #fecaca;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .error-label {
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: #fca5a5;
+    }
+
+    /* Corrections section */
+    .corrections-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .corrections-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      outline: none;
+    }
+
+    .corrections-toggle-btn:hover {
+      color: #60a5fa;
+      text-decoration: underline;
+    }
+
+    .corrections-form {
+      margin-top: 0.85rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: rgba(15, 23, 42, 0.3);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .corrections-form.visible {
+      display: flex;
+    }
+
+    .corrections-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .correction-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .correction-input-group label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .save-corrections-btn {
+      background: var(--success);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      align-self: flex-end;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .save-corrections-btn:hover {
+      background: #059669;
+      box-shadow: 0 0 10px var(--success-glow);
+    }
+
+    .corrections-status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      color: var(--success);
+      margin-left: auto;
+    }
+
+    /* Empty Grid State */
+    .empty-state {
+      border: 2px dashed rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+      padding: 5rem 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      color: rgba(255, 255, 255, 0.1);
+    }
+
+    .empty-state-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .empty-state-sub {
+      font-size: 0.85rem;
+      max-width: 400px;
+    }
+
+    /* Notification banner */
+    .notification-host {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .toast {
+      background: #1e293b;
+      border-left: 4px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 0.375rem;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 300px;
+      max-width: 450px;
+      color: var(--text-main);
+      animation: slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.success {
+      border-left-color: var(--success);
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    @keyframes slide-in {
+      0% { transform: translateY(100%) scale(0.9); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">Rx</div>
+      <div class="logo-title">BLU+ Prescription Digitizer</div>
+    </div>
+    <div class="auth-badge">
+      <div class="auth-dot"></div>
+      API Token Configured
+    </div>
+  </header>
+
+  <main>
+    <!-- Left Sidebar: Controls & File Drop -->
+    <div class="sidebar">
+      <div class="panel-card">
+        <h2 class="panel-title">
+          <svg style="width:1.25rem;height:1.25rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Upload Prescription
+        </h2>
+        
+        <div class="form-group">
+          <label class="form-label" for="lang-hint">Language Hint</label>
+          <select id="lang-hint" class="select-input">
+            <option value="en">English Only (en)</option>
+            <option value="en+hi" selected>English + Hindi (en+hi)</option>
+            <option value="hi">Hindi Only (hi)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="llm-mode">Digitization Engine / LLM Fallback</label>
+          <select id="llm-mode" class="select-input">
+            <option value="local" selected>Pure Local Models (Zero LLM)</option>
+            <option value="fallback">Hybrid (Local + LLM Fallback if Local fails)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ocr-engine">OCR Engine</label>
+          <select id="ocr-engine" class="select-input">
+            <option value="tesseract" selected>🔡 Tesseract (Fast, Offline)</option>
+            <option value="easyocr">🐍 EasyOCR (Deep Learning, Slower)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="auth-token">Authorization Token</label>
+          <input type="text" id="auth-token" class="text-input" value="my_test_token" placeholder="Bearer Token">
+        </div>
+
+        <div class="upload-zone" id="drop-zone">
+          <div class="upload-icon">
+            <svg style="width:3rem;height:3rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+            </svg>
+          </div>
+          <p class="upload-text">Drag & Drop prescription files</p>
+          <p class="upload-subtext">Supports PNG, JPG, PDF (Max 20MB)</p>
+          <p class="upload-subtext" style="color: #60a5fa; text-decoration: underline; margin-top: 0.25rem;">or click to browse</p>
+          <input type="file" id="file-input" accept="image/*,.pdf" multiple>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2 class="panel-title" style="margin-bottom: 0.75rem;">Batch Testing Tip</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+          You can select multiple images from your <code>C:\Users\Akula\Downloads\testing</code> folder simultaneously. 
+          The dashboard will process them in parallel and display their results in real-time.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Area: Jobs List -->
+    <div class="dashboard-grid">
+      <div class="grid-header">
+        <h1 class="grid-title">Digitization Jobs</h1>
+        <button id="clear-all-btn" class="clear-btn">Clear All</button>
+      </div>
+
+      <div id="jobs-container">
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-state-icon">
+            <svg style="width:4rem;height:4rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <p class="empty-state-text">No active digitization jobs</p>
+          <p class="empty-state-sub">Select or drag files from the left panel to initiate OCR and structured medical extraction.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="notification-host" id="toast-host"></div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000/v1';
+    
+    // Elements
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const langHintSelect = document.getElementById('lang-hint');
+    const llmModeSelect = document.getElementById('llm-mode');
+    const ocrEngineSelect = document.getElementById('ocr-engine');
+    const authTokenInput = document.getElementById('auth-token');
+    const jobsContainer = document.getElementById('jobs-container');
+    const emptyState = document.getElementById('empty-state');
+    const clearAllBtn = document.getElementById('clear-all-btn');
+    const toastHost = document.getElementById('toast-host');
+
+    // Local job store
+    const activeJobs = new Map();
+
+    // Event listeners
+    dropZone.addEventListener('click', () => fileInput.click());
+    
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleUploads(Array.from(e.target.files));
+        fileInput.value = ''; // Reset file input
+      }
+    });
+
+    // Drag and drop event handlers
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('dragover');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length > 0) {
+        handleUploads(Array.from(e.dataTransfer.files));
+      }
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      // Clear store
+      activeJobs.forEach(job => {
+        if (job.pollInterval) clearInterval(job.pollInterval);
+      });
+      activeJobs.clear();
+      renderJobsList();
+    });
+
+    // Show dynamic toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerText = message;
+      toastHost.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.4s ease';
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    }
+
+    // Handle files uploads
+    function handleUploads(files) {
+      if (emptyState) emptyState.remove();
+
+      files.forEach(file => {
+        const id = 'local_' + Math.random().toString(36).substr(2, 9);
+        const imageUrl = URL.createObjectURL(file);
+        
+        const job = {
+          localId: id,
+          fileName: file.name,
+          imageUrl: imageUrl,
+          status: 'queued',
+          jobId: null,
+          data: null,
+          error: null,
+          pollInterval: null,
+          langHint: langHintSelect.value,
+          disableLlm: llmModeSelect.value === 'local',
+          ocrEngine: ocrEngineSelect.value
+        };
+
+        activeJobs.set(id, job);
+        createJobDOM(job);
+        uploadFile(job, file);
+      });
+    }
+
+    // Build the DOM representation of the card
+    function createJobDOM(job) {
+      const card = document.createElement('div');
+      card.id = `card-${job.localId}`;
+      card.className = 'job-card';
+      card.style.marginBottom = '1.5rem';
+
+      card.innerHTML = `
+        <div class="job-preview">
+          <img class="prescription-thumb" src="${job.imageUrl}" alt="Prescription preview">
+          <div class="file-name">${job.fileName}</div>
+        </div>
+        <div class="job-info" id="info-${job.localId}">
+          <div class="job-meta-header">
+            <div class="job-id-badge">Initializing...</div>
+            <div class="job-status-container">
+              <span class="status-badge queued">
+                <span class="loader-ring"></span>
+                QUEUED
+              </span>
+            </div>
+          </div>
+          <div style="color: var(--text-muted); font-size: 0.9rem;">Uploading to server...</div>
+        </div>
+      `;
+
+      jobsContainer.insertBefore(card, jobsContainer.firstChild);
+    }
+
+    // Re-render empty state if no cards exist
+    function renderJobsList() {
+      if (activeJobs.size === 0) {
+        jobsContainer.innerHTML = '';
+        jobsContainer.appendChild(emptyState);
+      } else {
+        const els = Array.from(jobsContainer.children);
+        els.forEach(el => {
+          if (el.id === 'empty-state') el.remove();
+        });
+      }
+    }
+
+    // Upload prescription file via API
+    async function uploadFile(job, file) {
+      const token = authTokenInput.value;
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('language_hint', job.langHint);
+      formData.append('disable_llm', job.disableLlm);
+      formData.append('ocr_engine', job.ocrEngine || 'tesseract');
+
+      try {
+        const response = await fetch(`${API_BASE}/prescriptions/digitize`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          },
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || `Upload failed with status ${response.status}`);
+        }
+
+        // Upload success, transition to processing/polling
+        job.jobId = result.job_id;
+        job.status = 'processing';
+        activeJobs.set(job.localId, job);
+        
+        updateJobCardDOM(job);
+        startPolling(job);
+      } catch (err) {
+        job.status = 'failed';
+        job.error = err.message;
+        activeJobs.set(job.localId, job);
+        updateJobCardDOM(job);
+        showToast(`Failed uploading "${job.fileName}": ${err.message}`, 'error');
+      }
+    }
+
+    // Poll endpoint to check digitize job status
+    function startPolling(job) {
+      const token = authTokenInput.value;
+      const pollUrl = `${API_BASE}/prescriptions/jobs/${job.jobId}`;
+
+      job.pollInterval = setInterval(async () => {
+        try {
+          const response = await fetch(pollUrl, {
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+
+          if (!response.ok) {
+            throw new Error(`Status check returned ${response.status}`);
+          }
+
+          const result = await response.json();
+
+          if (result.status === 'completed') {
+            clearInterval(job.pollInterval);
+            job.status = 'completed';
+            job.data = result;
+            activeJobs.set(job.localId, job);
+            updateJobCardDOM(job);
+            showToast(`Prescription "${job.fileName}" successfully digitized!`);
+          } else if (result.status === 'failed') {
+            clearInterval(job.pollInterval);
+            job.status = 'failed';
+            job.error = result.error_message || 'Processing failed without explicit error';
+            activeJobs.set(job.localId, job);
+            updateJobCardDOM(job);
+            showToast(`Digitization failed for "${job.fileName}"`, 'error');
+          } else {
+            // Keep polling (status is processing or queued)
+            if (job.status !== result.status) {
+              job.status = result.status;
+              activeJobs.set(job.localId, job);
+              updateJobCardDOM(job);
+            }
+          }
+        } catch (err) {
+          // Do not fail immediately on network hiccup during polling
+          console.warn('Poll error:', err.message);
+        }
+      }, 2000);
+    }
+
+    // Update Card UI depending on current status
+    function updateJobCardDOM(job) {
+      const infoContainer = document.getElementById(`info-${job.localId}`);
+      if (!infoContainer) return;
+
+      const headerHtml = `
+        <div class="job-meta-header">
+          <div class="job-id-badge">${job.jobId || 'Rx Job'}</div>
+          <div class="job-status-container">
+            ${getStatusBadgeHtml(job.status)}
+          </div>
+        </div>
+      `;
+
+      if (job.status === 'failed') {
+        infoContainer.innerHTML = `
+          ${headerHtml}
+          <div class="error-container">
+            <span class="error-label">Extraction Failed</span>
+            <span>${job.error}</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (job.status === 'processing' || job.status === 'queued') {
+        infoContainer.innerHTML = `
+          ${headerHtml}
+          <div style="display:flex;align-items:center;gap:0.75rem;color: var(--text-muted);font-size:0.95rem;padding:0.5rem 0;">
+            <span class="loader-ring" style="width:1.25rem;height:1.25rem;color:var(--primary);"></span>
+            <span>Performing OCR & Clinical Named Entity Extraction...</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (job.status === 'completed' && job.data) {
+        const d = job.data;
+        const meds = d.medications || [];
+
+        // Build Medications Rows
+        let medsRows = '';
+        if (meds.length === 0) {
+          medsRows = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);font-style:italic;">No medications extracted</td></tr>`;
+        } else {
+          meds.forEach(m => {
+            medsRows += `
+              <tr>
+                <td style="font-weight:600;color:white;">${m.medicine_name || '-'}</td>
+                <td>${m.dosage || '-'}</td>
+                <td>${m.frequency || '-'}</td>
+                <td>${m.duration || '-'}</td>
+                <td>
+                  <span class="match-badge ${m.db_matched ? 'matched' : 'unmatched'}">
+                    ${m.db_matched ? 'Matched' : 'Unmatched'}
+                  </span>
+                </td>
+              </tr>
+            `;
+          });
+        }
+
+        infoContainer.innerHTML = `
+          ${headerHtml}
+
+          <div class="comparison-grid">
+            <div class="comparison-col">
+              <h4 style="margin:0 0 0.5rem 0;color:var(--muted);font-size:0.9rem;">OCR (Tesseract)</h4>
+              <div class="detail-item"><span class="detail-label">Patient</span><span class="detail-val ${!d.ocr_patient_name ? 'empty' : ''}">${d.ocr_patient_name || 'Not detected'}</span></div>
+              <div class="detail-item"><span class="detail-label">Doctor</span><span class="detail-val ${!d.ocr_doctor_name ? 'empty' : ''}">${d.ocr_doctor_name || 'Not detected'}</span></div>
+              <div class="detail-item"><span class="detail-label">Hospital</span><span class="detail-val ${!d.ocr_hospital_name ? 'empty' : ''}">${d.ocr_hospital_name || 'Not detected'}</span></div>
+              <div class="detail-item"><span class="detail-label">Date</span><span class="detail-val ${!d.ocr_date ? 'empty' : ''}">${d.ocr_date || 'Not detected'}</span></div>
+            </div>
+            <div class="comparison-col">
+              <h4 style="margin:0 0 0.5rem 0;color:var(--muted);font-size:0.9rem;">${(d.llm_provider_used && d.llm_provider_used.includes('none')) ? 'Structured Output (Local)' : 'LLM (Structured)'}</h4>
+              <div class="detail-item"><span class="detail-label">Patient</span><span class="detail-val ${!d.patient_name ? 'empty' : ''}">${d.patient_name || 'Not detected'}</span></div>
+              <div class="detail-item"><span class="detail-label">Doctor</span><span class="detail-val ${!d.doctor_name ? 'empty' : ''}">${d.doctor_name || 'Not detected'}</span></div>
+              <div class="detail-item"><span class="detail-label">Hospital</span><span class="detail-val ${!d.hospital_name ? 'empty' : ''}">${d.hospital_name || 'Not detected'}</span></div>
+              <div class="detail-item"><span class="detail-label">Date</span><span class="detail-val ${!d.date ? 'empty' : ''}">${d.date || 'Not detected'}</span></div>
+            </div>
+          </div>
+
+          <div class="meds-section">
+            <h3 class="meds-title">
+              <svg style="width:1.1rem;height:1.1rem;color:var(--success);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+              Extracted Medications (${meds.length})
+            </h3>
+            <div class="meds-table-wrapper">
+              <table class="meds-table">
+                <thead>
+                  <tr>
+                    <th>Medicine</th>
+                    <th>Dosage</th>
+                    <th>Frequency</th>
+                    <th>Duration</th>
+                    <th>Registry Match</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${medsRows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          ${d.notes ? `
+            <div style="font-size:0.875rem;">
+              <span style="font-weight:600;color:#cbd5e1;">Additional Notes:</span> 
+              <span style="color:var(--text-muted);">${d.notes}</span>
+            </div>
+          ` : ''}
+
+          <!-- Diagnostic Metrics -->
+          <div class="diagnostics-bar">
+            <div class="diagnostics-left">
+              <span>LLM Provider: <span class="provider-tag">${d.llm_provider_used || 'N/A'}</span></span>
+              <span>OCR Engine: <span class="provider-tag" style="color:#86efac;">${d.ocr_engine_used || 'tesseract'}</span></span>
+              <span>Latency: <strong>${d.processing_ms ? (d.processing_ms / 1000).toFixed(2) : '0.00'}s</strong></span>
+              <span>Confidence: <strong>${(d.confidence_score * 100).toFixed(0)}%</strong></span>
+            </div>
+            ${d.review_required ? `<span style="color:var(--warning);font-weight:600;">⚠️ Review Required</span>` : '<span style="color:var(--success);font-weight:600;">✓ Digitized</span>'}
+          </div>
+
+          <!-- Corrections Section -->
+          <div class="corrections-section">
+            <button class="corrections-toggle-btn" onclick="toggleCorrectionsForm('${job.localId}')">
+              <svg style="width:0.85rem;height:0.85rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+              </svg>
+              Refine Extracted Data (Post Corrections)
+            </button>
+            
+            <form class="corrections-form" id="corrections-form-${job.localId}" onsubmit="submitCorrections(event, '${job.localId}')">
+              <div class="corrections-row">
+                <div class="correction-input-group">
+                  <label>Patient Name (Original: "${d.patient_name || ''}")</label>
+                  <input type="text" id="corr-patient-${job.localId}" class="text-input" value="${d.patient_name || ''}">
+                </div>
+                <div class="correction-input-group">
+                  <label>Doctor Name (Original: "${d.doctor_name || ''}")</label>
+                  <input type="text" id="corr-doctor-${job.localId}" class="text-input" value="${d.doctor_name || ''}">
+                </div>
+              </div>
+              <div class="corrections-row">
+                <div class="correction-input-group">
+                  <label>Hospital/Clinic (Original: "${d.hospital_name || ''}")</label>
+                  <input type="text" id="corr-hospital-${job.localId}" class="text-input" value="${d.hospital_name || ''}">
+                </div>
+                <div class="correction-input-group">
+                  <label>Date (Original: "${d.date || ''}")</label>
+                  <input type="text" id="corr-date-${job.localId}" class="text-input" value="${d.date || ''}">
+                </div>
+              </div>
+              
+              <div style="display:flex;align-items:center;margin-top:0.25rem;">
+                <div id="corr-status-${job.localId}" class="corrections-status-indicator" style="display:none;">
+                  <svg style="width:0.85rem;height:0.85rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  Corrections Saved
+                </div>
+                <button type="submit" class="save-corrections-btn">
+                  Save & Apply Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+    }
+
+    // Helper: status badge mapping
+    function getStatusBadgeHtml(status) {
+      if (status === 'queued') {
+        return `<span class="status-badge queued"><span class="loader-ring"></span>QUEUED</span>`;
+      }
+      if (status === 'processing') {
+        return `<span class="status-badge processing"><span class="loader-ring"></span>PROCESSING</span>`;
+      }
+      if (status === 'completed') {
+        return `<span class="status-badge completed">COMPLETED</span>`;
+      }
+      return `<span class="status-badge failed">FAILED</span>`;
+    }
+
+    // Toggle corrections form display
+    window.toggleCorrectionsForm = function(localId) {
+      const form = document.getElementById(`corrections-form-${localId}`);
+      if (form) {
+        form.classList.toggle('visible');
+      }
+    };
+
+    // Submit corrections
+    window.submitCorrections = async function(event, localId) {
+      event.preventDefault();
+      const job = activeJobs.get(localId);
+      if (!job || !job.data) return;
+
+      const token = authTokenInput.value;
+      const patientName = document.getElementById(`corr-patient-${localId}`).value;
+      const doctorName = document.getElementById(`corr-doctor-${localId}`).value;
+      const hospitalName = document.getElementById(`corr-hospital-${localId}`).value;
+      const dateVal = document.getElementById(`corr-date-${localId}`).value;
+
+      const corrections = [];
+
+      if (patientName !== job.data.patient_name) {
+        corrections.push({
+          field_name: 'patient_name',
+          original_value: job.data.patient_name || '',
+          corrected_value: patientName
+        });
+      }
+      if (doctorName !== job.data.doctor_name) {
+        corrections.push({
+          field_name: 'doctor_name',
+          original_value: job.data.doctor_name || '',
+          corrected_value: doctorName
+        });
+      }
+      if (hospitalName !== job.data.hospital_name) {
+        corrections.push({
+          field_name: 'hospital_name',
+          original_value: job.data.hospital_name || '',
+          corrected_value: hospitalName
+        });
+      }
+      if (dateVal !== job.data.date) {
+        corrections.push({
+          field_name: 'date',
+          original_value: job.data.date || '',
+          corrected_value: dateVal
+        });
+      }
+
+      if (corrections.length === 0) {
+        showToast('No modifications detected to submit', 'error');
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/prescriptions/jobs/${job.jobId}/corrections`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ corrections })
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.message || 'Failed saving corrections');
+        }
+
+        // Update local state
+        job.data.patient_name = patientName;
+        job.data.doctor_name = doctorName;
+        job.data.hospital_name = hospitalName;
+        job.data.date = dateVal;
+        
+        // Push corrections to local store corrections array
+        job.data.corrections = [...(job.data.corrections || []), ...corrections];
+        activeJobs.set(localId, job);
+
+        showToast('Corrections applied and saved!');
+        
+        // Show status success message temporarily
+        const indicator = document.getElementById(`corr-status-${localId}`);
+        if (indicator) {
+          indicator.style.display = 'inline-flex';
+          setTimeout(() => {
+            indicator.style.display = 'none';
+          }, 3000);
+        }
+
+        // Refresh card display
+        updateJobCardDOM(job);
+      } catch (err) {
+        showToast(`Error saving corrections: ${err.message}`, 'error');
+      }
+    };
+  </script>
+</body>
+</html>

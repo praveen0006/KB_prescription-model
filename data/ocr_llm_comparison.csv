@@ -1,0 +1,113 @@
+job_id,status,patient_name,ocr_patient_name,med_count,ocr_med_count,medications_preview,ocr_medications_preview,ocr_confidence_score,ocr_char_count,ocr_structured_confidence,ocr_stage,ocr_method,llm_confidence_score,llm_patient_name,llm_med_count,llm_medications_preview,llm_provider_used,extraction_stage,extraction_method,review_required,ocr_review_required,processing_ms
+"rxd_2fd68048","processing","","",0,0,"","",,,,,,,"",0,"",,,,false,false,
+"rxd_afada87a","processing","","",0,0,"","",,,,,,,"",0,"",,,,false,false,
+"rxd_5927bcee","processing","","",0,0,"","",,,,,,,"",0,"",,,,false,false,
+"rxd_49b8f8d0","processing","","",0,0,"","",,,,,,,"",0,"",,,,false,false,
+"rxd_5974c94f","failed","","",0,0,"","",,,,,,,"",0,"",,,,false,false,
+"rxd_cefd1136","failed","","",0,0,"","",,,,,,,"",0,"",,,,false,false,
+"rxd_75764873","completed","Rahul Sharma","",2,0,"Paracetamol 650mg; Amoxicillin 500mg","",,,,,,0.9,"Rahul Sharma",2,"Paracetamol 650mg; Amoxicillin 500mg",groq,,,false,false,1659
+"rxd_c25ab2eb","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,,,true,false,899
+"rxd_3be3ca95","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,,,true,false,3844
+"rxd_84d61ecb","completed","","",1,0,"","",,,,,,0.85,"",1,"",groq,,,true,false,607
+"rxd_13639d74","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,,,true,false,900
+"rxd_e4f3fb00","completed","","",0,0,"","",,,,,,0.2,"",0,"",groq,,,true,false,836
+"rxd_e2a24aca","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,,,true,false,458
+"rxd_584b53e5","completed","PRAVEEN","",0,0,"","",,,,,,0.6,"PRAVEEN",0,"",groq,,,true,false,628
+"rxd_8dd53888","completed","Mr.PRAVEEN A","",0,0,"","",,,,,,0.6,"Mr.PRAVEEN A",0,"",groq,,,true,false,1295
+"rxd_af38b493","completed","","",0,0,"","",,,,,,0.2,"",0,"",groq,,,true,false,655
+"rxd_7c68b267","completed","","",1,0,"CY 500","",,,,,,0.5,"",1,"CY 500",groq,,,true,false,530
+"rxd_9111d2f6","completed","A. Sath","",0,0,"","",,,,,,0.2,"A. Sath",0,"",groq,,,true,false,810
+"rxd_b1cbb50c","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,,,true,false,1215
+"rxd_d9071e7e","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,,,true,false,1795
+"rxd_ad84e3f1","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,,,true,false,575
+"rxd_15315aa5","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,,,true,false,816
+"rxd_dfd5e091","completed","","",0,0,"","",,,,,,0.2,"",0,"",groq,,,true,false,960
+"rxd_52d76bec","completed","","",0,0,"","",,,,,,0.2,"",0,"",groq,,,true,false,743
+"rxd_616fc03b","completed","PRAVEEN","",0,0,"","",,,,,,0.6,"PRAVEEN",0,"",groq,,,true,false,1381
+"rxd_72024c91","completed","Mr. Praveen A","",0,0,"","",,,,,,0.6,"Mr. Praveen A",0,"",groq,,,true,false,1811
+"rxd_297522fc","completed","","",0,0,"","",,,,,,0.2,"",0,"",groq,,,true,false,921
+"rxd_b6df41f4","completed","","",1,0,"CY 500","",,,,,,0.6,"",1,"CY 500",groq,,,true,false,761
+"rxd_311e1e6b","completed","A. Sath","",0,0,"","",,,,,,0.2,"A. Sath",0,"",groq,,,true,false,1420
+"rxd_2e783b59","completed","","",4,0,"Tablet Pregab 75; Tablet Etolite MR; Tablet Alfacal Forte","",,,,,,0.9,"",4,"Tablet Pregab 75; Tablet Etolite MR; Tablet Alfacal Forte",gemini,,,true,false,11786
+"rxd_6927847e","completed","A. Sudatha","",8,0,"T. Calcumfit; Cap. Mobiko Plus; T. Rezo SL 75","",,,,,,0.9,"A. Sudatha",8,"T. Calcumfit; Cap. Mobiko Plus; T. Rezo SL 75",gemini,,,true,false,16546
+"rxd_9c5ee719","completed","A. Sujatha","",5,0,"T. New Gaba M; T. Etolgia MR; T. Flodol","",,,,,,0.85,"A. Sujatha",5,"T. New Gaba M; T. Etolgia MR; T. Flodol",gemini,,,true,false,17705
+"rxd_1e852bd3","completed","A. Sujatha","",4,0,"Tab. Etova MR; Tab. Pan-D; Tab. Pregab M 75","",,,,,,0.9,"A. Sujatha",4,"Tab. Etova MR; Tab. Pan-D; Tab. Pregab M 75",gemini,,,true,false,12813
+"rxd_631b6bd5","completed","A. SUJATHA","",6,0,"T. New Gabe M; T. Etoly 90; T. Joycox XT","",,,,,,0.9,"A. SUJATHA",6,"T. New Gabe M; T. Etoly 90; T. Joycox XT",gemini,,,true,false,16087
+"rxd_07e8bea7","completed","M. Jangubai","",4,0,"T. Napra-D 500; T. Gabapin-NT; T. Pan-40","",,,,,,0.9,"M. Jangubai",4,"T. Napra-D 500; T. Gabapin-NT; T. Pan-40",gemini,,,true,false,15185
+"rxd_727f8dcc","completed","PRAVEEN","",0,0,"","",,,,,,0.95,"PRAVEEN",0,"",gemini,,,false,false,7077
+"rxd_e7303bc7","completed","Mr. PRAVEEN.A","",5,0,"Tab. Cefpod; Tab. Pan; Tab. Calpol","",,,,,,0.95,"Mr. PRAVEEN.A",5,"Tab. Cefpod; Tab. Pan; Tab. Calpol",gemini,,,true,false,57877
+"rxd_e72ff7ff","completed","A. Sujatha","",3,0,"T. Thioact-DP; T. Gabacent-NT (100); T. Shelcal","",,,,,,0.9,"A. Sujatha",3,"T. Thioact-DP; T. Gabacent-NT (100); T. Shelcal",gemini,,,false,false,15393
+"rxd_a41ec2ba","completed","A. Sathaiah","",3,0,"Logivate cream; 1% Flonida cream; cap Topraz","",,,,,,0.9,"A. Sathaiah",3,"Logivate cream; 1% Flonida cream; cap Topraz",gemini,,,false,false,13954
+"rxd_e43a9f21","completed","A. Sathaiah","",3,0,"Logivate cream; 1% Elidel cream; cap Topranit","",,,,,,0.85,"A. Sathaiah",3,"Logivate cream; 1% Elidel cream; cap Topranit",gemini,,,false,false,18870
+"rxd_adc691d0","completed","","",4,0,"T. Pregab 75; T. Etobrite 90; T. Algical Forte","",,,,,,0.9,"",4,"T. Pregab 75; T. Etobrite 90; T. Algical Forte",gemini,,,true,false,16580
+"rxd_15db4242","completed","A. Sudatha","",7,0,"T. Calcumfit; Cap. Mobiko Plus; T. Prezosh 75","",,,,,,0.85,"A. Sudatha",7,"T. Calcumfit; Cap. Mobiko Plus; T. Prezosh 75",gemini,,,true,false,19837
+"rxd_4340be14","completed","A. Sujatha","",6,0,"T. New Gabit M; T. R-pan-D; T. Etolgia MR","",,,,,,0.9,"A. Sujatha",6,"T. New Gabit M; T. R-pan-D; T. Etolgia MR",gemini,,,true,false,20529
+"rxd_5a5c2852","completed","A Sujatha","",4,0,"Tab. Etov-MR; Tab. Pan-D; Tab. Preg M","",,,,,,0.9,"A Sujatha",4,"Tab. Etov-MR; Tab. Pan-D; Tab. Preg M",gemini,,,true,false,13978
+"rxd_325c6497","completed","A. SUJATHA","",6,0,"T. New Gaba-M; T. Etolog MR; T. Joycox XT","",,,,,,0.9,"A. SUJATHA",6,"T. New Gaba-M; T. Etolog MR; T. Joycox XT",gemini,,,true,false,21309
+"rxd_c4d74b9b","completed","","",0,0,"","",,,,,,0.4,"",0,"",none,,,true,false,4113
+"rxd_2cc34fee","completed","","",0,0,"","",,,,,,0.4,"",0,"",none,,,true,false,7340
+"rxd_b59174ae","completed","","",0,0,"","",,,,,,0.4,"",0,"",none,,,true,false,5770
+"rxd_85d601e6","completed","","",0,0,"","",,,,,,0.4,"",0,"",none,,,true,false,5724
+"rxd_b62f7238","completed","","",0,0,"","",,,,,,0.4,"",0,"",none,,,true,false,6973
+"rxd_eb743948","completed","","",0,0,"","",,,,,,0.4,"",0,"",none,ocr_original,tesseract,true,false,4166
+"rxd_21f3964e","completed","alla
+Epil Er","",0,0,"","",,,,,,0.4,"alla
+Epil Er",0,"",none,ocr_original,tesseract,true,false,7861
+"rxd_08406f83","completed","i eri TEs Cia z
+Es a","",0,0,"","",,,,,,0.4,"i eri TEs Cia z
+Es a",0,"",none,ocr_original,tesseract,true,false,6122
+"rxd_feba4596","completed","et ap ITAL Opens Sung","",0,0,"","",,,,,,0.4,"et ap ITAL Opens Sung",0,"",none,ocr_original,tesseract,true,false,5685
+"rxd_bc5c57b2","completed","Ortho n","",0,0,"","",,,,,,0.4,"Ortho n",0,"",none,ocr_original,tesseract,true,false,7463
+"rxd_266a8be3","completed","","",4,0,"T. Pregeb 75; T. Etobite 90; T. Alnical Forte","",,,,,,0.85,"",4,"T. Pregeb 75; T. Etobite 90; T. Alnical Forte",gemini,ocr_original,tesseract,true,false,17352
+"rxd_39a39f0e","completed","A. Sudatha","",6,0,"T. Calcumfit; Cap. Mobiko Plus; Lycra D Spray","",,,,,,0.9,"A. Sudatha",6,"T. Calcumfit; Cap. Mobiko Plus; Lycra D Spray",gemini,ocr_original,tesseract,true,false,15323
+"rxd_50d71a31","completed","A. Sujatha","",6,0,"T. New Gaba M; S-Pras-D; T. Etolgia MR","",,,,,,0.85,"A. Sujatha",6,"T. New Gaba M; S-Pras-D; T. Etolgia MR",gemini,ocr_original,tesseract,true,false,16722
+"rxd_cf1322ef","completed","A. Sujatha","",4,0,"Tab. Etova-MR; Tab. Pan-D; Tab. Preg M 75","",,,,,,0.9,"A. Sujatha",4,"Tab. Etova-MR; Tab. Pan-D; Tab. Preg M 75",gemini,ocr_original,tesseract,true,false,14044
+"rxd_1f492a5f","completed","A. SUJATHA","",6,0,"Tablet New Gaba M; Tablet Etoliga 90; Tablet Joycon XT","",,,,,,0.9,"A. SUJATHA",6,"Tablet New Gaba M; Tablet Etoliga 90; Tablet Joycon XT",gemini,ocr_original,tesseract,true,false,17802
+"rxd_3ef8a754","completed","","",4,0,"T. Pregab 75; T. Etolite ER; T. Aldrical Forte","",,,,,,0.9,"",4,"T. Pregab 75; T. Etolite ER; T. Aldrical Forte",gemini,ocr_original,tesseract,true,false,15043
+"rxd_5658f177","completed","A. Sudatha","",7,0,"Tab. Calcium; Cap. Mobiko Plus; Tab. Pregeb 75","",,,,,,0.85,"A. Sudatha",7,"Tab. Calcium; Cap. Mobiko Plus; Tab. Pregeb 75",gemini,ocr_original,tesseract,false,false,19031
+"rxd_926f4953","completed","A. Sujatha","",6,0,"T. New Gaba M; T. Pes-MR; T. Etolgic MR","",,,,,,0.9,"A. Sujatha",6,"T. New Gaba M; T. Pes-MR; T. Etolgic MR",gemini,ocr_original,tesseract,true,false,18925
+"rxd_6aec2fe9","completed","A. Sujatha","",4,0,"Tab. Etova MR; Cap. Pan-D; Tab. Pregab-M","",,,,,,0.9,"A. Sujatha",4,"Tab. Etova MR; Cap. Pan-D; Tab. Pregab-M",gemini,ocr_original,tesseract,true,false,17499
+"rxd_4f565b64","processing","","",0,0,"","",,,,,,,"",0,"",,,,false,false,
+"rxd_4d8e7a45","completed","GC","",0,0,"","",,,,,,0.4,"GC",0,"",none,ocr_original,tesseract,true,false,2048
+"rxd_88845a68","completed","Nome A Qualls","",0,0,"","",,,,,,0.4,"Nome A Qualls",0,"",none,ocr_original,tesseract,true,false,2137
+"rxd_3174c11e","completed","MBBS DCH","",0,0,"","",,,,,,0.4,"MBBS DCH",0,"",none,ocr_original,tesseract,true,false,2413
+"rxd_01276496","completed","Rage he. ame","",0,0,"","",,,,,,0.4,"Rage he. ame",0,"",none,ocr_original,tesseract,true,false,2766
+"rxd_79047778","completed","fewer
+
+Pulse Rote","",0,0,"","",,,,,,0.4,"fewer
+
+Pulse Rote",0,"",none,ocr_original,tesseract,true,false,2155
+"rxd_2ef48cb9","completed","","",4,0,"Tablet Pregeb M 75; Tablet Etobite 90; Tablet Alfacal Forte","",,,,,,0.9,"",4,"Tablet Pregeb M 75; Tablet Etobite 90; Tablet Alfacal Forte",gemini,ocr_original,tesseract,true,false,16020
+"rxd_ec8b6ba8","completed","A. Sudatha","",8,0,"T. Calcumfit; Cap. Mobiko Plus; T. Pregeb 75","",,,,,,0.85,"A. Sudatha",8,"T. Calcumfit; Cap. Mobiko Plus; T. Pregeb 75",gemini,ocr_original,tesseract,true,false,19379
+"rxd_706a27cf","completed","A. Sujatha","",6,0,"T. New Gobit M; T. S-pes-D; T. Etolgia MR","",,,,,,0.9,"A. Sujatha",6,"T. New Gobit M; T. S-pes-D; T. Etolgia MR",gemini,ocr_original,tesseract,false,false,16907
+"rxd_5d3f40c6","completed","A. Sujatha","",4,0,"Tab. Etova MR; Cap. Pan-D; Tab. Pregab M 75","",,,,,,0.9,"A. Sujatha",4,"Tab. Etova MR; Cap. Pan-D; Tab. Pregab M 75",gemini,ocr_original,tesseract,false,false,14071
+"rxd_f05db515","completed","A. SUJATHA","",6,0,"T. New Gaba M; T. Etolog MR; T. Joycon NT","",,,,,,0.9,"A. SUJATHA",6,"T. New Gaba M; T. Etolog MR; T. Joycon NT",gemini,ocr_original,tesseract,true,false,17204
+"rxd_680c0f10","completed","GC","",0,0,"","",,,,,,0.4,"GC",0,"",none,ocr_original,tesseract,true,false,8255
+"rxd_c19a660d","completed","Name","",0,0,"","",,,,,,0.4,"Name",0,"",none,ocr_preprocessed,tesseract_enhanced,true,false,8220
+"rxd_248e445a","completed","ies SERoS BIRO DOOHRES. ee ot","",0,0,"","",,,,,,0.4,"ies SERoS BIRO DOOHRES. ee ot",0,"",none,ocr_preprocessed,tesseract_enhanced,true,false,8853
+"rxd_8b193200","completed","Rage he. ame","",1,0,". DPS Soars TB, re,","",,,,,,0.5,"Rage he. ame",1,". DPS Soars TB, re,",none,ocr_original,tesseract,true,false,2407
+"rxd_e9735a94","completed","Name H SUIMHA","",0,0,"","",,,,,,0.4,"Name H SUIMHA",0,"",none,ocr_preprocessed,tesseract_enhanced,true,false,6754
+"rxd_61c09551","completed","GC","",0,0,"","",,,,,,0.4,"GC",0,"",none,ocr_original,tesseract,true,false,5072
+"rxd_4849736f","completed","Name","",0,0,"","",,,,,,0.4,"Name",0,"",none,ocr_preprocessed,tesseract_enhanced,true,false,5861
+"rxd_11d35d80","completed","ies SERoS BIRO DOOHRES. ee ot","",0,0,"","",,,,,,0.4,"ies SERoS BIRO DOOHRES. ee ot",0,"",none,ocr_preprocessed,tesseract_enhanced,true,false,7698
+"rxd_dd393f23","completed","Rage he. ame","",1,0,". DPS Soars TB, re,","",,,,,,0.5,"Rage he. ame",1,". DPS Soars TB, re,",none,ocr_original,tesseract,true,false,2519
+"rxd_d1a99d30","completed","Name H SUIMHA","",0,0,"","",,,,,,0.4,"Name H SUIMHA",0,"",none,ocr_preprocessed,tesseract_enhanced,true,false,8231
+"rxd_fc5595b9","completed","GC","",0,0,"","",,,,,,0.4,"GC",0,"",none,ocr_original,tesseract,true,false,8612
+"rxd_80c959e7","completed","","",0,0,"","",,,,,,0.4,"",0,"",none,ocr_preprocessed,tesseract_enhanced,true,false,7119
+"rxd_d5238a27","completed","MBBS DCH","",0,0,"","",,,,,,0.4,"MBBS DCH",0,"",none,ocr_original,tesseract,true,false,7023
+"rxd_d1e5ddfd","completed","Rage he. ame","",1,0,". DPS Soars TB, re,","",,,,,,0.5,"Rage he. ame",1,". DPS Soars TB, re,",none,ocr_original,tesseract,true,false,2457
+"rxd_d097a2c4","completed","fewer
+
+Pulse Rote","",0,0,"","",,,,,,0.4,"fewer
+
+Pulse Rote",0,"",none,ocr_original,tesseract,true,false,5913
+"rxd_17668c94","completed","","",4,0,"T. Pregab 75; T. Etolite 90; T. Alnical Forte","",,,,,,0.85,"",4,"T. Pregab 75; T. Etolite 90; T. Alnical Forte",gemini,ocr_original,tesseract,true,false,19966
+"rxd_597277fa","completed","A Qualls","",0,0,"","",,,,,,0.2,"A Qualls",0,"",groq,ocr_original,tesseract,true,false,725
+"rxd_dfc1430d","completed","A. Sujatha","",5,0,"T. New Gobe M; T. Etolgic MR; T. Flodol","",,,,,,0.9,"A. Sujatha",5,"T. New Gobe M; T. Etolgic MR; T. Flodol",gemini,ocr_original,tesseract,true,false,16179
+"rxd_ff7b0ad6","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,ocr_original,tesseract,true,false,935
+"rxd_da0539ee","completed","","",0,0,"","",,,,,,0.2,"",0,"",groq,ocr_original,tesseract,true,false,560
+"rxd_214c3c01","processing","","",0,0,"","",,,,,,,"",0,"",,,,false,false,
+"rxd_cef3c4e5","completed","A Qualls","",0,0,"","",,,,,,0.85,"A Qualls",0,"",groq,ocr_original,tesseract,true,false,1101
+"rxd_2974e9f4","completed","A. Sujatha","",5,0,"T. New Gobet M; T. Etolgia MR; T. Flodol","",,,,,,0.9,"A. Sujatha",5,"T. New Gobet M; T. Etolgia MR; T. Flodol",gemini,ocr_original,tesseract,false,false,23046
+"rxd_42197162","completed","","",0,0,"","",,,,,,0.85,"",0,"",groq,ocr_original,tesseract,true,false,2375
+"rxd_7c57c1dc","completed","","",0,0,"","",,,,,,0.2,"",0,"",groq,ocr_original,tesseract,true,false,4039
